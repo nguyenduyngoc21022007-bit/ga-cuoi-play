@@ -30,7 +30,6 @@ jobs:
           test -z "$(find site ! -type f ! -type d -print -quit)"
           node --check site/game.js
           node --check site/three.min.js
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
           path: site
