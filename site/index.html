@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#050b0c"><title>Ga Cuối · Kho hành lý B2</title>
+<meta name="description" content="Hai tiếng ngắn, một tiếng dài. Mười bảy năm sau khi An mất tích, chiếc vali đỏ gõ đúng mật hiệu của hai chị em. Tìm hai mặt băng một mình hoặc cùng bạn bè trong game kinh dị 3D Ga Cuối.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060909'/%3E%3Cpath d='M5 25V7h5l6 9 6-9h5v18h-5V15l-6 9-6-9v10z' fill='%23e13429'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=5.1.1">
+<meta name="application-version" content="V5.1.1">
+</head>
+<body>
+<main id="stage">
+<div id="art"><div class="photo"></div><div class="shade"></div><canvas id="embers"></canvas></div>
+<canvas id="world" hidden></canvas><canvas id="view2" hidden></canvas><div id="duoHud" hidden><b id="twoName">02</b><div id="twoAction"></div><span id="twoInfo"></span><div id="twoStamina"></div></div><div id="team" hidden></div>
+<div id="vignette" hidden></div><div id="shutter" hidden></div><div id="fear"></div>
+<div id="film"></div>
+<section id="menu" class="screen" aria-label="Menu chính">
+ <div class="menu-content">
+  <div class="route"><span data-icon="metro"></span><span id="routeTitle">TUYẾN 03</span><svg class="line" viewBox="0 0 164 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 7H155"/><circle cx="44" cy="7" r="3" fill="currentColor"/><circle cx="98" cy="7" r="3" fill="currentColor"/><circle cx="156" cy="7" r="5" fill="#0d0c0c"/></svg></div>
+  <h1 aria-label="GA CUỐI"><canvas id="logo" width="1710" height="615" role="img" aria-label="Ga Cuối"></canvas></h1>
+  <div class="chapters" role="group" aria-label="Chọn địa điểm">
+   <button id="platform" aria-pressed="false"><span data-icon="metro"></span>Sân ga 03</button>
+   <button id="basement" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V4h8v3M7 7v13M17 7v13"/></svg>Kho hành lý B2</button>
+  </div>
+  <p class="hook">Tôi đứng ngoài toa. An ở trong.<br>Vậy ai vừa gọi tôi <em>từ phía sau?</em></p>
+  <nav class="choices" aria-label="Chọn thao tác">
+   <button id="start" class="paint"><span data-icon="play"></span>Chơi đơn</button>
+   <button id="continue" class="paint" hidden><span data-icon="play"></span>Tiếp tục</button>
+   <button id="fresh" class="flat" hidden><span data-icon="reset"></span>Chơi mới</button>
+   <button id="friends" class="flat"><span data-icon="users"></span>Chơi cùng bạn</button>
+   <button id="guide" class="flat"><span data-icon="book"></span>Hướng dẫn</button>
+   <button id="config" class="flat"><span data-icon="gear"></span>Cài đặt</button>
+  </nav>
+ </div>
+ <footer><button id="listen" aria-label="Nghe băng của An"><span data-icon="phones"></span><span>Nghe băng của An</span><span class="waves" aria-hidden="true"></span><time>03:03</time></button></footer>
+ <div id="best" hidden></div>
+</section>
+<div class="utility" id="utility"><button id="sound" class="square" aria-label="Tắt âm thanh" title="Tắt âm thanh"><span data-icon="volume"></span></button>
+<button id="full" class="square" aria-label="Toàn màn hình" title="Toàn màn hình"><span data-icon="full"></span></button></div>
+<section id="hud" class="screen" hidden aria-label="Trong ga">
+ <div class="objectives"><div class="objective"><span data-icon="bolt"></span><b id="goal">TÌM CẦU CHÌ</b><strong id="amount">0 / 3</strong></div><div class="location" id="location"></div></div>
+ <div class="utility"><button class="square" id="mapbutton" title="Bản đồ (M)" aria-label="Bản đồ"><span data-icon="map"></span></button><button class="square" id="pausebutton" title="Tạm dừng (P)" aria-label="Tạm dừng"><span data-icon="pause"></span></button></div>
+ <div id="reticle"></div><div id="status" role="status"></div><div id="message"></div>
+ <aside id="radio" hidden><div id="radioSource"></div><div id="radioLine"></div></aside>
+ <div id="inspection" hidden><small></small><b></b><div><i></i></div></div>
+ <div id="knocking" hidden>
+  <button id="reply" aria-label="Gõ đáp"><kbd>R</kbd><b>Gõ đáp</b><span id="pulse" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <span id="rule"></span>
+ </div>
+ <div id="echoState" hidden></div>
+ <button id="use" hidden><kbd>E</kbd><span></span></button>
+ <div id="vitals"><span data-icon="run"></span><div id="bar"><i></i></div></div>
+ <div id="keys"><div><kbd>F</kbd> <span id="lamp">Đèn pin</span></div><div><kbd>Q</kbd> <span id="coin">Ném xu</span></div><div><kbd>M</kbd> Bản đồ</div><div><kbd>P</kbd> Tạm dừng</div></div>
+ <div id="mobile"><div id="stick"><i></i></div><button class="round" id="run" aria-label="Chạy"><span data-icon="run"></span></button><button class="round" id="torch" aria-label="Đèn pin"><span data-icon="torch"></span></button><button class="round" id="throw" aria-label="Ném đồng xu"><span data-icon="coin"></span><small></small></button></div>
+</section>
+<div id="dialogs" hidden>
+ <section class="panel" id="recording" hidden>
+  <button class="close square" aria-label="Đóng"><span data-icon="x"></span></button>
+  <div class="eyebrow">Tuyến 03 &nbsp; / &nbsp; 03:03</div><h2>Băng của An</h2>
+  <div class="cassette" aria-hidden="true"><i></i><div class="waves"></div><i></i></div>
+  <div class="reelTrack"><i></i></div>
+  <div id="transcript" aria-live="polite"></div>
+  <div class="practice">
+   <button id="learnAn"><span>● ● ━</span> An gõ</button>
+   <button id="learnFake"><span>━ ● ●</span> Hắn nhại</button>
+  </div>
+  <p id="reelNote"></p>
+  <button id="lastTape" hidden>Nghe đoạn cuối · 03:04</button>
+  <button class="flat" id="rewind"><span data-icon="reset"></span>Nghe lại</button>
+  <button class="paint" id="ride"><span data-icon="play"></span>Vào ga</button>
+ </section>
+ <section class="panel" id="friendsPanel" hidden>
+  <button class="close square" aria-label="Đóng"><span data-icon="x"></span></button>
+  <div class="eyebrow">TUYẾN 03 &nbsp; / &nbsp; 2–4 NGƯỜI</div><h2>Chơi cùng bạn</h2>
+  <div id="networkOptions">
+   <p>Loa gọi số vé của ai, người đó phải tắt đèn và đứng im. Cứu bạn mất 3 giây và sẽ gây tiếng động. Hãy ném xu dụ hắn đi trước.</p>
+   <button class="paint" id="host"><span data-icon="users"></span>Tạo phòng</button>
+   <div class="separator">Hoặc nhập mã phòng</div>
+   <form id="joinForm"><input id="roomInput" aria-label="Mã phòng" spellcheck="false" autocomplete="off" maxlength="10" placeholder="MÃ 8 KÝ TỰ"><button id="join" type="submit">Vào phòng</button></form>
+   <div id="joinError" role="status"></div>
+  </div>
+  <div id="localOptions"><div class="separator">Chung một bàn phím</div>
+   <button class="flat" id="couch"><span data-icon="split"></span>Chia đôi màn hình</button>
+  </div>
+ </section>
+ <section class="panel" id="splitHelp" hidden>
+  <button class="square" id="splitBack" aria-label="Quay lại"><span data-icon="x"></span></button>
+  <div class="eyebrow">HAI NGƯỜI &nbsp; / &nbsp; CÙNG MÁY</div><h2>Chia đôi màn hình</h2>
+  <div class="duokeys"><div></div><b class="blue">Bên trái</b><b class="amber">Bên phải</b>
+    <span>Di chuyển</span><kbd>W A S D</kbd><kbd>↑ ↓</kbd>
+    <span>Nhìn quanh</span><kbd>Chuột</kbd><kbd>← →</kbd>
+    <span>Chạy</span><kbd>Shift trái</kbd><kbd>Shift phải</kbd>
+    <span>Tương tác · Cứu</span><kbd>E</kbd><kbd>Enter</kbd>
+    <span>Đèn pin</span><kbd>F</kbd><kbd>L</kbd>
+    <span>Ném xu</span><kbd>Q</kbd><kbd>K</kbd>
+    <span>Gõ đáp · Đảo băng</span><kbd>R</kbd><kbd>O</kbd></div>
+  <p>M mở bản đồ. Khi loa gọi số 01 hoặc 02, người bị gọi phải tắt đèn và đứng im. Nhấn cứu rồi đứng cạnh bạn 3 giây. Ai còn nằm lại khi cửa đóng sẽ bị bỏ lại.</p>
+  <button class="paint" id="splitStart"><span data-icon="play"></span>Vào ga</button>
+ </section>
+ <section class="panel" id="lobby" hidden>
+  <button class="square" id="leaveRoom" aria-label="Rời phòng"><span data-icon="x"></span></button>
+  <div class="eyebrow">TUYẾN 03 &nbsp; / &nbsp; PHÒNG CHỜ</div><h2>Đội thoát hiểm</h2>
+  <div class="ticket"><div><small>MÃ PHÒNG</small><b id="roomCode"></b></div><button id="copyRoom" class="square" title="Sao chép mã" aria-label="Sao chép mã"><span data-icon="copy"></span></button></div>
+  <div class="lobbyNote" id="inviteText">Gửi đường dẫn game và mã này cho bạn bè.</div>
+  <div id="crew"></div><p id="lobbyStatus" role="status"></p>
+  <button id="launch" class="paint"><span data-icon="play"></span>Vào ga</button>
+  <button id="leave2" class="flat">Rời phòng</button>
+ </section>
+ <section id="guidepanel" class="panel" hidden>
+  <button class="close square" aria-label="Đóng"><span data-icon="x"></span></button>
+  <div class="eyebrow">TUYẾN 03</div><h2>Hướng dẫn</h2>
+  <p>Tìm <b class="amber">3 cầu chì màu vàng</b> rồi <b>kéo cầu dao ở phòng vé</b> để mở <b class="green">cửa Lối ra</b> phía sau điểm xuất phát. Mở bản đồ để xem vị trí của bạn.</p>
+  <div class="bindings desktop"><div><kbd>W A S D</kbd> Di chuyển</div><div><kbd>Chuột</kbd> Nhìn quanh</div><div><kbd>Shift</kbd> Chạy nhanh</div><div><kbd>E</kbd> Lấy đồ · Trốn · Ra cửa</div><div><kbd>F</kbd> Bật / tắt đèn</div><div><kbd>Q</kbd> Ném xu đánh lạc hướng</div><div><kbd>M</kbd> Xem bản đồ</div><div><kbd>P</kbd> Tạm dừng</div></div>
+  <div class="touchhelp"><p>Kéo cần trái để di chuyển. Vuốt bên phải để nhìn quanh. Giữ nút chạy để tăng tốc. Chạm vào lời nhắc để nhặt đồ, trốn hoặc mở cửa.</p></div>
+  <p><b class="amber">Loa điểm danh sau mỗi lần lấy cầu chì.</b> Khi loa gọi số của bạn, tắt đèn và đứng im đến hết vạch. Trốn trong tủ cũng được. Mỗi cầu chì phục hồi một phần của sổ trực.</p>
+  <p class="knockHelp"><b>● ● ━ &nbsp; Hai ngắn, một dài</b> là An. Người được gọi nhấn <kbd>R</kbd> một lần hoặc chạm Gõ đáp rồi làm đúng luật của tầng. Bóng của bạn sẽ đi ngược đường cũ để dụ hắn. <b>━ ● ●</b> là bẫy. Hãy im lặng.</p>
+  <p>Đáp đúng cả hai lần và không mắc bẫy để mở lựa chọn <b>đảo băng</b> tại máy trả đồ hoặc cầu dao. Bạn có 17 giây thoát cùng chiếc bóng, hoặc chọn cách thường để có 23 giây.</p>
+  <p class="hint">Hai tiếng bấm vé báo hắn đang ở gần. Nghe tiếng rít thì né ngang. Ném xu để dụ hắn đi. Đến gần bạn bị hạ, bấm cứu rồi đứng yên 3 giây. Chạy sẽ ngắt cứu.</p>
+  <button class="paint close"><span data-icon="check"></span>Đã hiểu</button>
+ </section>
+ <section id="settings" class="panel" hidden>
+  <button class="close square" aria-label="Đóng"><span data-icon="x"></span></button>
+  <div class="eyebrow">TUYẾN 03</div><h2>Cài đặt</h2>
+  <div class="setting"><label for="vol">Âm lượng</label><output id="volout"></output><input type="range" min="0" max="100" id="vol"></div>
+  <div class="setting"><label for="sens">Độ nhạy khi nhìn</label><output id="sensout"></output><input type="range" min="10" max="100" id="sens"></div>
+  <div class="setting one"><label for="gfx">Chất lượng hình ảnh</label><select id="gfx"><option value=".65">Nhẹ</option><option value=".85">Vừa</option><option value="1">Cao</option></select></div>
+  <div class="setting one"><label for="calm">Giảm rung và nhấp nháy</label><input type="checkbox" id="calm"></div>
+  <div class="setting one"><label for="blood">Vệt máu khi bị bắt</label><input type="checkbox" id="blood" checked></div>
+  <button class="paint close"><span data-icon="check"></span>Xong</button>
+ </section>
+ <section id="pause" class="panel minimal" hidden><div class="eyebrow">TUYẾN 03</div><h2>Tạm dừng</h2><p id="pauseNotice" hidden>Ván chơi trực tuyến vẫn tiếp diễn.</p><div class="choices">
+  <button id="resume" class="paint"><span data-icon="play"></span>Tiếp tục</button>
+  <button id="help2" class="flat"><span data-icon="book"></span>Hướng dẫn</button>
+  <button id="settings2" class="flat"><span data-icon="gear"></span>Cài đặt</button>
+  <button id="quit" class="flat"><span data-icon="home"></span>Về menu</button>
+ </div></section>
+ <section id="map" class="panel" hidden>
+  <button class="close square" aria-label="Đóng"><span data-icon="x"></span></button>
+  <div class="eyebrow">TUYẾN 03</div><h2>Sơ đồ nhà ga</h2>
+  <button id="swapPaper" aria-pressed="false">Vật chứng · 0/3</button>
+  <article id="evidence" hidden>
+   <header><span>ĐƯỜNG SẮT &nbsp; / &nbsp; GA 03</span><span id="serial"></span></header>
+   <h3></h3><div id="paperDate"></div>
+   <div id="entries"></div>
+   <button id="carbon"></button>
+  </article>
+  <canvas id="plan" width="740" height="800"></canvas>
+  <div class="legend"><span class="green">Lối ra</span><span class="amber">Cầu chì</span><span style="color:#ff805a">Cầu dao</span><span class="blue">Tủ trốn</span><span>Bạn</span></div>
+  <div id="fragments"><button id="earlier" aria-label="Mẩu băng trước">‹</button><div><b id="logNumber"></b><p id="logline"></p></div><button id="later" aria-label="Mẩu băng sau">›</button></div>
+  <div id="logStatus"></div><button class="close flat back"><span data-icon="play"></span>Tiếp tục</button>
+ </section>
+ <section id="finish" class="panel minimal" hidden>
+  <div id="stub" aria-hidden="true"><span data-icon="metro"></span><b>VÉ 00 &nbsp; / &nbsp; AN</b><span id="holes"></span><strong id="stamp"></strong></div>
+  <div class="eyebrow" id="verdict"></div><h2 id="result"></h2><p id="stats"></p><p id="tip"></p>
+  <button id="nextSide" class="flat" hidden></button>
+  <p id="waiting" hidden>Đang chờ chủ phòng bắt đầu lượt mới…</p>
+  <div class="choices">
+  <button class="paint" id="retry"><span data-icon="reset"></span><span id="retrytxt">Thử lại</span></button>
+  <button class="flat" id="replay"><span data-icon="play"></span>Chơi từ đầu</button>
+  <button class="flat" id="back"><span data-icon="home"></span>Về menu</button></div>
+ </section>
+</div>
+<div id="loading" hidden role="status"><div class="eyebrow">TUYẾN 03</div><p>Đang vào ga…</p><small></small></div>
+</main>
+
+
+
+<script src="three.min.js"></script><script src="game.js?v=5.1.1"></script>
+</body></html>
