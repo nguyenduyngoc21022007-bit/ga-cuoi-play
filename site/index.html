@@ -5,8 +5,8 @@
 <meta name="theme-color" content="#050b0c"><title>Ga Cuối · Kho hành lý B2</title>
 <meta name="description" content="Hai tiếng ngắn, một tiếng dài. Mười bảy năm sau khi An mất tích, chiếc vali đỏ gõ đúng mật hiệu của hai chị em. Tìm hai mặt băng một mình hoặc cùng bạn bè trong game kinh dị 3D Ga Cuối.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23060909'/%3E%3Cpath d='M5 25V7h5l6 9 6-9h5v18h-5V15l-6 9-6-9v10z' fill='%23e13429'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=5.1.1">
-<meta name="application-version" content="V5.1.1">
+<link rel="stylesheet" href="style.css?v=6.0.0">
+<meta name="application-version" content="V6.0.0">
 </head>
 <body>
 <main id="stage">
@@ -14,6 +14,10 @@
 <canvas id="world" hidden></canvas><canvas id="view2" hidden></canvas><div id="duoHud" hidden><b id="twoName">02</b><div id="twoAction"></div><span id="twoInfo"></span><div id="twoStamina"></div></div><div id="team" hidden></div>
 <div id="vignette" hidden></div><div id="shutter" hidden></div><div id="fear"></div>
 <div id="film"></div>
+<div id="foundFilm" hidden>
+ <div class="frameMark"><i></i> CAM 03 &nbsp; / &nbsp; CỬA TOA <time id="reelClock"></time></div>
+ <p id="subtitle"></p><button id="cutFilm">Bỏ qua</button>
+</div>
 <section id="menu" class="screen" aria-label="Menu chính">
  <div class="menu-content">
   <div class="route"><span data-icon="metro"></span><span id="routeTitle">TUYẾN 03</span><svg class="line" viewBox="0 0 164 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 7H155"/><circle cx="44" cy="7" r="3" fill="currentColor"/><circle cx="98" cy="7" r="3" fill="currentColor"/><circle cx="156" cy="7" r="5" fill="#0d0c0c"/></svg></div>
@@ -60,12 +64,16 @@
   <div class="cassette" aria-hidden="true"><i></i><div class="waves"></div><i></i></div>
   <div class="reelTrack"><i></i></div>
   <div id="transcript" aria-live="polite"></div>
+  <div id="answerWall" hidden><b>Tiếng gõ sau vách</b><div class="practice">
+    <button id="answerKnock">Gõ đáp</button><button id="keepQuiet">Im lặng chờ</button>
+  </div></div>
   <div class="practice">
    <button id="learnAn"><span>● ● ━</span> An gõ</button>
    <button id="learnFake"><span>━ ● ●</span> Hắn nhại</button>
   </div>
   <p id="reelNote"></p>
   <button id="lastTape" hidden>Nghe đoạn cuối · 03:04</button>
+  <button id="cameraTape"><span data-icon="play"></span><span>Camera 03 · Vết bấm thứ hai</span><time>00:12</time></button>
   <button class="flat" id="rewind"><span data-icon="reset"></span>Nghe lại</button>
   <button class="paint" id="ride"><span data-icon="play"></span>Vào ga</button>
  </section>
@@ -125,7 +133,7 @@
   <div class="setting"><label for="sens">Độ nhạy khi nhìn</label><output id="sensout"></output><input type="range" min="10" max="100" id="sens"></div>
   <div class="setting one"><label for="gfx">Chất lượng hình ảnh</label><select id="gfx"><option value=".65">Nhẹ</option><option value=".85">Vừa</option><option value="1">Cao</option></select></div>
   <div class="setting one"><label for="calm">Giảm rung và nhấp nháy</label><input type="checkbox" id="calm"></div>
-  <div class="setting one"><label for="blood">Vệt máu khi bị bắt</label><input type="checkbox" id="blood" checked></div>
+  <div class="setting one"><label for="blood">Vệt máu trên boss và khi bị bắt</label><input type="checkbox" id="blood" checked></div>
   <button class="paint close"><span data-icon="check"></span>Xong</button>
  </section>
  <section id="pause" class="panel minimal" hidden><div class="eyebrow">TUYẾN 03</div><h2>Tạm dừng</h2><p id="pauseNotice" hidden>Ván chơi trực tuyến vẫn tiếp diễn.</p><div class="choices">
@@ -152,6 +160,7 @@
  <section id="finish" class="panel minimal" hidden>
   <div id="stub" aria-hidden="true"><span data-icon="metro"></span><b>VÉ 00 &nbsp; / &nbsp; AN</b><span id="holes"></span><strong id="stamp"></strong></div>
   <div class="eyebrow" id="verdict"></div><h2 id="result"></h2><p id="stats"></p><p id="tip"></p>
+  <aside id="imprint" hidden><b></b><span></span></aside>
   <button id="nextSide" class="flat" hidden></button>
   <p id="waiting" hidden>Đang chờ chủ phòng bắt đầu lượt mới…</p>
   <div class="choices">
@@ -165,5 +174,5 @@
 
 
 
-<script src="three.min.js"></script><script src="game.js?v=5.1.1"></script>
+<script src="three.min.js"></script><script src="game.js?v=6.0.0"></script>
 </body></html>

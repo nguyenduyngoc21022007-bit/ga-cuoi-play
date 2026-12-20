@@ -419,3 +419,21 @@ body.b2{--art:url("b2.png");--accent:#ffbb69}
  #hud:has(#knocking:not([hidden])) #inspection{top:14%;width:95%;padding:5px}
  #inspection b{font-size:17px}
 }
+
+/* The second punch */
+#imprint{position:relative;display:grid;gap:6px;background:linear-gradient(106deg,#252727,#141b1b 75%,#101412);border-left:2px solid #c65a3c;padding:12px 43px 14px 15px;margin:0 0 16px;color:#ddd9c9;font:16px/1.45 Georgia,serif;box-shadow:0 9px 17px #0003}
+#imprint:after{content:'';position:absolute;right:15px;top:17px;width:13px;height:13px;border-radius:50%;background:#020505;box-shadow:6px 9px 0 #020505,7px 10px 0 #fff3,1px 1px 0 #fff3}
+#imprint b,#answerWall b{font:600 15px Barlow,sans-serif;letter-spacing:.14em;color:#f59c80;text-transform:uppercase}
+#cameraTape{width:100%;display:flex;gap:10px;align-items:center;color:#dfded3;background:linear-gradient(90deg,#9d452832,#837c700f);border:1px solid #d299792e;padding:13px 11px;font:600 clamp(14px,2.2vh,17px) Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-align:left}
+#cameraTape time{margin-left:auto;color:#d8b19e;font:13px Consolas,monospace}
+#cameraTape svg{width:16px;height:16px;color:#f47254}
+#cameraTape:hover,#cameraTape:focus-visible,#answerWall button:hover{color:white;background:#733b2a80}
+#answerWall:not([hidden])~.practice{display:none}
+#answerWall .practice{margin-top:8px;color:#fff}
+#foundFilm{position:absolute;inset:0;z-index:5;pointer-events:none;box-shadow:inset 0 0 24vmin #02030395;color:#f6f3e5;text-shadow:0 2px 4px #000;font:clamp(12px,2vh,17px) Consolas,monospace}
+.frameMark{position:absolute;left:5%;top:6%;letter-spacing:.08em}
+.frameMark i{display:inline-block;background:#e54a35;box-shadow:0 0 12px #d62723a3;width:.7em;height:.7em;border-radius:50%;margin-right:.5em}
+.frameMark time{display:block;margin-top:6px;letter-spacing:.18em}
+#subtitle{position:absolute;inset:auto 6% 12%;text-align:center;font:400 clamp(16px,2.7vh,25px)/1.42 Arial,sans-serif;text-shadow:0 1px 3px #000,0 0 13px #000}
+#cutFilm{position:absolute;right:5%;top:5%;pointer-events:auto;padding:10px 16px;border:1px solid #eee6;background:#101818a3;font:600 17px Barlow,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+@media (max-height:600px){#imprint{padding-block:6px;margin:3px 0 6px;font-size:14px}#imprint b{font-size:12px}}
